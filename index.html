@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIZED - Supply Management & Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-container">
+                    <div class="logo-symbol">
+                        <div class="logo-fold"></div>
+                    </div>
+                    <h2>AIZED</h2>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#supplies" class="nav-link">Supplies</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#careers" class="nav-link">Careers</a></li>
+                <li><a href="#staffing" class="nav-link">Staffing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <div class="logo-symbol large">
+                    <div class="logo-fold"></div>
+                </div>
+                <h1>AIZED</h1>
+            </div>
+            <p>Your trusted partner for supply management, staffing solutions, and comprehensive care services</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('supplies')">Order Supplies</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('careers')">Join Our Team</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-graphic">
+                <i class="fas fa-boxes"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supply Management Section -->
+    <section id="supplies" class="section">
+        <div class="container">
+            <h2 class="section-title">Supply Management</h2>
+            <p class="section-subtitle">Schedule your supplies with ease - track drop-off times, locations, and personnel</p>
+            
+            <div class="supply-categories">
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="cleaning">Cleaning Supplies</button>
+                    <button class="tab-btn" data-category="laundry">Laundry Supplies</button>
+                    <button class="tab-btn" data-category="toiletries">Toiletries</button>
+                </div>
+                
+                <div class="supply-grid">
+                    <!-- Cleaning Supplies -->
+                    <div class="supply-items active" id="cleaning">
+                        <div class="supply-item" data-item="tissue">
+                            <div class="item-icon"><i class="fas fa-toilet-paper"></i></div>
+                            <h3>Tissue Paper</h3>
+                            <p>Soft, absorbent tissue paper</p>
+                            <div class="item-price">$8.99/box</div>
+                            <button class="order-btn" onclick="openOrderModal('Tissue Paper')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="paper-towel">
+                            <div class="item-icon"><i class="fas fa-scroll"></i></div>
+                            <h3>Paper Towel</h3>
+                            <p>High-quality paper towels</p>
+                            <div class="item-price">$12.99/roll</div>
+                            <button class="order-btn" onclick="openOrderModal('Paper Towel')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="lysol">
+                            <div class="item-icon"><i class="fas fa-spray-can"></i></div>
+                            <h3>Lysol Wipes</h3>
+                            <p>Disinfecting wipes</p>
+                            <div class="item-price">$15.99/pack</div>
+                            <button class="order-btn" onclick="openOrderModal('Lysol Wipes')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="pine-sol">
+                            <div class="item-icon"><i class="fas fa-leaf"></i></div>
+                            <h3>Pine Sol</h3>
+                            <p>Pine-scented cleaner</p>
+                            <div class="item-price">$9.99/bottle</div>
+                            <button class="order-btn" onclick="openOrderModal('Pine Sol')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="bleach">
+                            <div class="item-icon"><i class="fas fa-tint"></i></div>
+                            <h3>Bleach</h3>
+                            <p>Household bleach</p>
+                            <div class="item-price">$6.99/gallon</div>
+                            <button class="order-btn" onclick="openOrderModal('Bleach')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="vinegar">
+                            <div class="item-icon"><i class="fas fa-wine-bottle"></i></div>
+                            <h3>Vinegar</h3>
+                            <p>White vinegar</p>
+                            <div class="item-price">$4.99/gallon</div>
+                            <button class="order-btn" onclick="openOrderModal('Vinegar')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="mop">
+                            <div class="item-icon"><i class="fas fa-broom"></i></div>
+                            <h3>Mopping Items</h3>
+                            <p>Mops and cleaning tools</p>
+                            <div class="item-price">$24.99/set</div>
+                            <button class="order-btn" onclick="openOrderModal('Mopping Items')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="baking-soda">
+                            <div class="item-icon"><i class="fas fa-cube"></i></div>
+                            <h3>Baking Soda</h3>
+                            <p>Natural cleaning agent</p>
+                            <div class="item-price">$3.99/box</div>
+                            <button class="order-btn" onclick="openOrderModal('Baking Soda')">Order Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Laundry Supplies -->
+                    <div class="supply-items" id="laundry">
+                        <div class="supply-item" data-item="detergent">
+                            <div class="item-icon"><i class="fas fa-tshirt"></i></div>
+                            <h3>Laundry Detergent</h3>
+                            <p>High-quality laundry detergent</p>
+                            <div class="item-price">$18.99/bottle</div>
+                            <button class="order-btn" onclick="openOrderModal('Laundry Detergent')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="fabric-softener">
+                            <div class="item-icon"><i class="fas fa-feather"></i></div>
+                            <h3>Fabric Softener</h3>
+                            <p>Softens and freshens clothes</p>
+                            <div class="item-price">$12.99/bottle</div>
+                            <button class="order-btn" onclick="openOrderModal('Fabric Softener')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="trash-bags">
+                            <div class="item-icon"><i class="fas fa-trash"></i></div>
+                            <h3>Trash Bags</h3>
+                            <p>Various sizes available</p>
+                            <div class="item-price">$14.99/box</div>
+                            <button class="order-btn" onclick="openOrderModal('Trash Bags')">Order Now</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Toiletries -->
+                    <div class="supply-items" id="toiletries">
+                        <div class="supply-item" data-item="soap">
+                            <div class="item-icon"><i class="fas fa-hands-wash"></i></div>
+                            <h3>Hand Soap</h3>
+                            <p>Antibacterial hand soap</p>
+                            <div class="item-price">$7.99/bottle</div>
+                            <button class="order-btn" onclick="openOrderModal('Hand Soap')">Order Now</button>
+                        </div>
+                        <div class="supply-item" data-item="toilet-paper">
+                            <div class="item-icon"><i class="fas fa-toilet"></i></div>
+                            <h3>Toilet Paper</h3>
+                            <p>Soft toilet paper</p>
+                            <div class="item-price">$10.99/pack</div>
+                            <button class="order-btn" onclick="openOrderModal('Toilet Paper')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Comprehensive support for your needs with transparent pricing</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>Passport Funding</h3>
+                    <p>Financial assistance available for eligible participants. Funding covers 80% of service costs.</p>
+                    <div class="service-cost">
+                        <strong>Cost:</strong> 20% participant contribution<br>
+                        <strong>Coverage:</strong> Supplies, respite care, activities, staffing
+                    </div>
+                    <button class="btn btn-outline" onclick="openServiceModal('Passport Funding')">Learn More</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Respite Care</h3>
+                    <p>Temporary relief for caregivers. Professional respite care services available with flexible scheduling.</p>
+                    <div class="service-cost">
+                        <strong>Cost:</strong> $25/hour (basic care)<br>
+                        <strong>Specialized:</strong> $30-40/hour<br>
+                        <strong>Overnight:</strong> $200-300/night
+                    </div>
+                    <button class="btn btn-outline" onclick="openServiceModal('Respite Care')">Learn More</button>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Recreational Activities</h3>
+                    <p>Engaging activities and programs designed to promote social interaction and personal development.</p>
+                    <div class="service-cost">
+                        <strong>Individual:</strong> $15-30/session<br>
+                        <strong>Monthly Package:</strong> $150-300<br>
+                        <strong>Special Events:</strong> $25-50/event
+                    </div>
+                    <button class="btn btn-outline" onclick="openServiceModal('Recreational Activities')">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="section">
+        <div class="container">
+            <h2 class="section-title">Join Our Team</h2>
+            <p class="section-subtitle">Make a difference in people's lives</p>
+            
+            <div class="careers-content">
+                <div class="careers-info">
+                    <h3>Why Work With Us?</h3>
+                    <ul>
+                        <li>Meaningful work that makes a difference</li>
+                        <li>Competitive compensation and benefits</li>
+                        <li>Professional development opportunities</li>
+                        <li>Flexible scheduling options</li>
+                        <li>Supportive work environment</li>
+                    </ul>
+                    
+                    <div class="careers-stats">
+                        <div class="career-stat">
+                            <div class="stat-number">$18-25</div>
+                            <div class="stat-label">Hourly Rate</div>
+                        </div>
+                        <div class="career-stat">
+                            <div class="stat-number">40+</div>
+                            <div class="stat-label">Open Positions</div>
+                        </div>
+                        <div class="career-stat">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Employee Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="application-form">
+                    <h3>Apply Now</h3>
+                    <form id="jobApplication" class="form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="position">Position of Interest</label>
+                            <select id="position" name="position" required>
+                                <option value="">Select a position</option>
+                                <option value="caregiver">Caregiver</option>
+                                <option value="support-worker">Support Worker</option>
+                                <option value="administrative">Administrative</option>
+                                <option value="management">Management</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="resume">Resume Upload</label>
+                            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coverLetter">Cover Letter</label>
+                            <textarea id="coverLetter" name="coverLetter" rows="4" placeholder="Tell us why you'd like to join our team..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staffing Portal Section -->
+    <section id="staffing" class="section">
+        <div class="container">
+            <h2 class="section-title">Staffing Solutions</h2>
+            <p class="section-subtitle">Supporting agencies with qualified staff and hiring competent team members</p>
+            
+            <div class="staffing-content">
+                <div class="staffing-info">
+                    <h3>For Agencies</h3>
+                    <p>Need qualified staff for your organization? We provide:</p>
+                    <ul>
+                        <li>Pre-screened, qualified candidates</li>
+                        <li>Flexible staffing solutions</li>
+                        <li>24/7 support</li>
+                        <li>Competitive rates</li>
+                    </ul>
+                    
+                    <div class="staffing-costs">
+                        <h4>Staffing Costs:</h4>
+                        <ul>
+                            <li><strong>Caregivers:</strong> $25-35/hour</li>
+                            <li><strong>Support Workers:</strong> $20-30/hour</li>
+                            <li><strong>Nurses:</strong> $40-60/hour</li>
+                            <li><strong>Therapists:</strong> $45-75/hour</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="openStaffingModal()">Request Staff</button>
+                </div>
+                
+                <div class="staffing-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">150+</div>
+                        <div class="stat-label">Qualified Staff</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Partner Agencies</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support Available</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Get in touch with our team</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@aized.org</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 Main Street<br>City, State 12345</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" name="contactName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="contactEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="contactMessage" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Order Supplies</h2>
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="orderItem">Item</label>
+                    <input type="text" id="orderItem" name="orderItem" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="requesterName">Requester Name</label>
+                    <input type="text" id="requesterName" name="requesterName" required>
+                </div>
+                <div class="form-group">
+                    <label for="dropOffLocation">Drop-off Location</label>
+                    <input type="text" id="dropOffLocation" name="dropOffLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="dropOffDate">Drop-off Date</label>
+                    <input type="date" id="dropOffDate" name="dropOffDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="dropOffTime">Drop-off Time</label>
+                    <input type="time" id="dropOffTime" name="dropOffTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialInstructions">Special Instructions</label>
+                    <textarea id="specialInstructions" name="specialInstructions" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="serviceModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Staffing Modal -->
+    <div id="staffingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Request Staff</h2>
+            <form id="staffingForm" class="staffing-form">
+                <div class="form-group">
+                    <label for="agencyName">Agency Name</label>
+                    <input type="text" id="agencyName" name="agencyName" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPerson">Contact Person</label>
+                    <input type="text" id="contactPerson" name="contactPerson" required>
+                </div>
+                <div class="form-group">
+                    <label for="agencyEmail">Email</label>
+                    <input type="email" id="agencyEmail" name="agencyEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="staffType">Type of Staff Needed</label>
+                    <select id="staffType" name="staffType" required>
+                        <option value="">Select staff type</option>
+                        <option value="caregiver">Caregiver ($25-35/hour)</option>
+                        <option value="support-worker">Support Worker ($20-30/hour)</option>
+                        <option value="nurse">Nurse ($40-60/hour)</option>
+                        <option value="therapist">Therapist ($45-75/hour)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="startDate">Start Date</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="duration">Duration</label>
+                    <select id="duration" name="duration" required>
+                        <option value="">Select duration</option>
+                        <option value="temporary">Temporary</option>
+                        <option value="permanent">Permanent</option>
+                        <option value="contract">Contract</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="requirements">Specific Requirements</label>
+                    <textarea id="requirements" name="requirements" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-symbol small">
+                            <div class="logo-fold"></div>
+                        </div>
+                        <h3>AIZED</h3>
+                    </div>
+                    <p>Your trusted partner for supply management, staffing solutions, and comprehensive care services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#supplies">Supplies</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#staffing">Staffing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Phone: (555) 123-4567</p>
+                    <p>Email: info@aized.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AIZED. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
